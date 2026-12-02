@@ -27,12 +27,6 @@ in {
       DefaultEnvironment="T3CODE_CLOUDFLARED_PATH=${pkgs.cloudflared}/bin/cloudflared"
     '';
 
-    sops.secrets.opencode_go_api_key = {
-      sopsFile = ../../secrets/home.yaml;
-      owner = globals.username;
-      mode = "0400";
-    };
-
     home-manager.users.${globals.username} = {
       home.file.".agents/AGENTS.md".source = agentsMd;
 
