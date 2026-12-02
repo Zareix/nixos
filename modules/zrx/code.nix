@@ -42,7 +42,6 @@ in {
         settings = {
           autoupdate = false;
           instructions = ["~/.agents/AGENTS.md"];
-          providers."opencode-go".settings.apiKey = "{file:${config.sops.secrets.opencode_go_api_key.path}}";
         };
       };
 
