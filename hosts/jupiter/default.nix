@@ -10,6 +10,7 @@
     shareServer = {
       enable = true;
       shareFolder = "/mnt/mass/share";
+      ftp.enable = true;
     };
   };
 

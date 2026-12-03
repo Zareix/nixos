@@ -13,6 +13,7 @@ in {
       default = "/srv/share";
       description = "Folder to share.";
     };
+    ftp.enable = lib.mkEnableOption "FTP server (vsftpd) on the share folder, e.g. for Reolink cameras.";
   };
 
   config = lib.mkIf cfg.enable {
@@ -47,5 +48,20 @@ in {
         };
       };
     };
+
+    services.vsftpd = lib.mkIf cfg.ftp.enable {
+      enable = true;
+      localUsers = true;
+      writeEnable = true;
+      localRoot = cfg.shareFolder;
+      userlistEnable = true;
+      userlist = [globals.username];
+      extraConfig = ''
+        local_umask=022
+        pasv_min_port=50000
+        pasv_max_port=50100
+      '';
+    };
+    security.pam.services.vsftpd = lib.mkIf cfg.ftp.enable {};
   };
 }
