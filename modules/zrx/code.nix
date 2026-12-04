@@ -23,9 +23,8 @@ in {
 
     users.users.${globals.username}.linger = true;
 
-    systemd.user.extraConfig = ''
-      DefaultEnvironment="T3CODE_CLOUDFLARED_PATH=${pkgs.cloudflared}/bin/cloudflared"
-    '';
+    systemd.user.settings.Manager.DefaultEnvironment =
+      ''"T3CODE_CLOUDFLARED_PATH=${pkgs.cloudflared}/bin/cloudflared"'';
 
     home-manager.users.${globals.username} = {
       home.file.".agents/AGENTS.md".source = agentsMd;
