@@ -4,35 +4,17 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
-    alejandra
-    age
-    bat
-    btop
     curl
-    direnv
-    eza
-    fastfetch
-    fzf
-    gh
     git
     glib
     gnupg
-    jq
     nano
-    ncdu
     nettools
-    nixd
-    nixfmt
     nixos-generators
     openssh
     openssl
-    rclone
-    restic
     rustup
-    sops
-    stow
     unzip
-    zoxide
     zsh
 
     pkgs-unstable.bun
