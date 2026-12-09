@@ -57,6 +57,8 @@ sops-nix decrypts secrets automatically using `/etc/ssh/ssh_host_ed25519_key`. N
 
 ## Update
 
+### NixOS
+
 On the first machine:
 
 ```sh
@@ -75,6 +77,26 @@ On other machines:
 cd /etc/nixos
 git pull
 nh os switch .
+```
+
+### macOS (`nix-darwin`)
+
+Apply changes on `mbp-raphael` (uses `NH_FLAKE=~/nixos`):
+
+```sh
+nh darwin switch
+```
+
+Dry-build without switching:
+
+```sh
+nix build --no-link ~/nixos#darwinConfigurations.mbp-raphael.system
+```
+
+Check Homebrew dependencies against the generated Brewfile:
+
+```sh
+brew bundle check --no-upgrade --file <(nix eval --raw ~/nixos#darwinConfigurations.mbp-raphael.config.homebrew.brewfile)
 ```
 
 ## Secrets
