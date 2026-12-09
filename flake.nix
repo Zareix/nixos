@@ -1,9 +1,12 @@
 {
-  description = "A simple NixOS flake";
+  description = "NixOS and nix-darwin configuration flake";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -17,6 +20,7 @@
     self,
     nixpkgs,
     nixpkgs-unstable,
+    nix-darwin,
     ...
   }: let
     globals = import ./vars.nix;
@@ -30,6 +34,13 @@
       }
       {
         name = "jupiter";
+      }
+    ];
+
+    darwinHosts = [
+      {
+        name = "mbp-raphael";
+        system = "aarch64-darwin";
       }
     ];
   in {
@@ -60,5 +71,29 @@
         };
       })
       hosts);
+
+    darwinConfigurations = builtins.listToAttrs (map (host: {
+        name = host.name;
+        value = nix-darwin.lib.darwinSystem {
+          specialArgs = {
+            inherit inputs globals;
+            pkgs-unstable = import nixpkgs-unstable {
+              inherit (host) system;
+              config.allowUnfree = true;
+            };
+            meta = {
+              hostname = host.name;
+            };
+          };
+          modules = [
+            {
+              nixpkgs.hostPlatform = host.system;
+            }
+            ./modules/darwin
+            ./hosts/${host.name}
+          ];
+        };
+      })
+      darwinHosts);
   };
 }
