@@ -12,7 +12,6 @@
     bat
     bitwarden-cli
     btop
-    direnv
     eza
     fastfetch
     ffmpeg

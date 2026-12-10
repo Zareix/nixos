@@ -5,7 +5,15 @@
       "nix-command"
       "flakes"
     ];
+    keep-outputs = true;
+    keep-derivations = true;
     download-buffer-size = 524288000;
+  };
+
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;
   };
 
   programs.nh = {
