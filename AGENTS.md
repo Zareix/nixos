@@ -10,7 +10,7 @@ Nix Flake managing NixOS Linux servers (`x86_64-linux`) and macOS Apple Silicon 
 - `vars.nix`: shared globals (`username = "raphaelgc"`).
 - `modules/common.nix`: recursively auto-imports all `.nix` files in `modules/core/` and `modules/zrx/` on every NixOS host. Any new file placed in those directories is automatically loaded by all NixOS hosts.
 - `modules/core/`:
-  - Shared (NixOS + macOS): `nix.nix` (Nix settings & `nh` config), `cli-packages.nix` (cross-platform CLI tools).
+  - Shared (NixOS + macOS): `nix.nix` (Nix settings, `direnv`/`nix-direnv`, & `nh` config), `cli-packages.nix` (cross-platform CLI tools).
   - NixOS-only: `packages.nix` (Linux tools, `nix-ld`, `tmux`, `zsh`), `user.nix`, `network.nix`, `locale.nix`, `secrets.nix`.
 - `modules/zrx/`: opt-in NixOS feature modules (`zrx.code`, `zrx.crowdsec`, `zrx.docker`, `zrx.dyndns`, `zrx.incus`, `zrx.nfsClient`, `zrx.shareServer`, `zrx.tailscale`).
 - `modules/darwin/`: macOS `nix-darwin` base (`default.nix` imports `../core/nix.nix`, `../core/cli-packages.nix`, `./homebrew.nix`, `./secrets.nix`; sets `programs.nh.flake`, Touch ID for `sudo`, and `programs.zsh`).

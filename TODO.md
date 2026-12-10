@@ -3,16 +3,10 @@
 > [!NOTE]
 > Tout ce qui suit est **entièrement optionnel** : aucune décision n'est prise, ce sont simplement des pistes à explorer (ou ignorer) progressivement.
 
-## 1. `direnv` + `nix-direnv` (pour les devshells par projet)
+## 1. Migration progressive vers des devshells par projet
 
-- Activer `programs.direnv` (avec `nix-direnv` et intégration `zsh`) dans `nix-darwin` pour charger automatiquement les futurs `flake.nix` + `.envrc` de projets et garder leurs caches.
-- Migrer ensuite progressivement les toolchains encore dans `hosts/mbp-raphael/homebrew.nix` (`go`, `node`, `pnpm`, `openjdk`, `meson`, `jadx`, `platformio`) vers des devshells par projet.
+- `programs.direnv` + `nix-direnv` (et intégration `zsh`) sont actifs : migrer progressivement les toolchains encore dans `hosts/mbp-raphael/homebrew.nix` (`go`, `node`, `pnpm`, `openjdk`, `meson`, `jadx`, `platformio`) vers des `flake.nix` + `.envrc` par projet quand pertinent.
 
 ## 2. Réglages système macOS (`system.defaults`)
 
 - Inspecter les préférences actuelles via `defaults read` (Dock, Finder, clavier, trackpad, captures d'écran…) et ne déclarer dans `modules/darwin/` que celles à conserver en cas de réinstallation.
-
-## 3. Petit ménage local
-
-- Nettoyer les anciens backups `/etc/*.before-nix-darwin` et `/etc/zshrc.backup-before-nix` une fois la config macOS bien rodée.
-- Vérifier la ligne `brew shellenv` dans `dotfiles/macos/.zsh/macos.zsh` (désormais redondante avec `nix-darwin`) et mettre à jour `Zareix/dotfiles` si tu veux retirer les scripts `stow-*.sh`.
