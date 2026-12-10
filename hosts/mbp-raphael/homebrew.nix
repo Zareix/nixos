@@ -1,9 +1,7 @@
 {...}: {
   homebrew = {
     taps = [
-      "abue-ammar/tinycast"
       "anomalyco/tap"
-      "xykong/tap"
     ];
 
     brews = [
