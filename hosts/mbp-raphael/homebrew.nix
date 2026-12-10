@@ -33,7 +33,6 @@
       "font-geist-mono-nerd-font"
       "font-monaspace"
       "font-monaspace-nf"
-      "homebrew-app"
       "markdown-preview"
       "swiftformat-for-xcode"
       "thaw"

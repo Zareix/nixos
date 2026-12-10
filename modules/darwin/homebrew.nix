@@ -2,11 +2,11 @@
   homebrew = {
     enable = true;
 
-    # Keep switches fast and non-destructive while migrating progressively
+    # Keep Homebrew declaratively in sync and up to date on switch
     onActivation = {
-      autoUpdate = false;
-      upgrade = false;
-      cleanup = "none";
+      autoUpdate = true;
+      upgrade = true;
+      cleanup = "uninstall";
     };
   };
 
