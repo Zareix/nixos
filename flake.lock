@@ -2,11 +2,11 @@
   "nodes": {
     "dotfiles": {
       "locked": {
-        "lastModified": 1796816291,
-        "narHash": "sha256-/+/CyV7uXRCVO+LMbxy/jLvlN/cttDgD3RD/CTBNMYQ=",
+        "lastModified": 1796824707,
+        "narHash": "sha256-xsmFbT6H0QuAv7AE+fYed7zQRnaDF0nRNvAHWKgHYJU=",
         "owner": "Zareix",
         "repo": "dotfiles",
-        "rev": "5ed45e333fa42f280ab4d24b185dbb53c14ff003",
+        "rev": "94eb88c09eea18da5175c34de4c58e36810a48bd",
         "type": "github"
       },
       "original": {
