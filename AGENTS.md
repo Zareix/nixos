@@ -13,10 +13,10 @@ Nix Flake managing NixOS Linux servers (`x86_64-linux`) and macOS Apple Silicon 
   - Shared (NixOS + macOS): `nix.nix` (Nix settings & `nh` config), `cli-packages.nix` (cross-platform CLI tools).
   - NixOS-only: `packages.nix` (Linux tools, `nix-ld`, `tmux`, `zsh`), `user.nix`, `network.nix`, `locale.nix`, `secrets.nix`.
 - `modules/zrx/`: opt-in NixOS feature modules (`zrx.code`, `zrx.crowdsec`, `zrx.docker`, `zrx.dyndns`, `zrx.incus`, `zrx.nfsClient`, `zrx.shareServer`, `zrx.tailscale`).
-- `modules/darwin/`: macOS `nix-darwin` base (`default.nix` imports `../core/nix.nix`, `../core/cli-packages.nix`, `./homebrew.nix`; sets `programs.nh.flake`, Touch ID for `sudo`, and `programs.zsh`).
+- `modules/darwin/`: macOS `nix-darwin` base (`default.nix` imports `../core/nix.nix`, `../core/cli-packages.nix`, `./homebrew.nix`, `./secrets.nix`; sets `programs.nh.flake`, Touch ID for `sudo`, and `programs.zsh`).
 - `hosts/<name>/`: host-specific configuration (`luna`, `jupiter`, `default`, `mbp-raphael` with `homebrew.nix`).
-- `home/` & `modules/home-manager.nix`: Home Manager configuration (currently NixOS-only), consuming `inputs.dotfiles.homeManagerModules.default`. `home/agents/HOST.md` is deployed on NixOS hosts with `zrx.code.enable = true`.
-- `secrets/` & `.sops.yaml`: `sops-nix` encrypted secrets (`common.yaml`, `home.yaml`).
+- `home/` & `modules/home-manager.nix`: Home Manager configuration shared between NixOS and macOS, consuming `inputs.dotfiles.homeManagerModules.default` (`home/default.nix` handles OS packages `linux` vs `macos`; `home/raphaelgc.nix` deploys `agents` and cross-platform AI agent symlinks for Gemini, Claude, Codex, and OpenCode). On NixOS hosts with `zrx.code.enable = true`, `home/agents/HOST.md` is also deployed and combined into the agent instructions files.
+- `secrets/` & `.sops.yaml`: `sops-nix` encrypted secrets (`common.yaml`, `home.yaml`), deployed on NixOS (`modules/core/secrets.nix`) and macOS (`modules/darwin/secrets.nix`, deploying `.zshenv` and `rclone.conf` via `~/.config/sops/age/keys.txt`).
 
 ## Commands
 
@@ -50,7 +50,7 @@ Nix Flake managing NixOS Linux servers (`x86_64-linux`) and macOS Apple Silicon 
   - Linux-only / NixOS server tools → `modules/core/packages.nix`
   - macOS-only Nix packages → `hosts/mbp-raphael/default.nix`
   - macOS GUI apps (casks), fonts, local C libs, Xcode/Swift tools → `hosts/mbp-raphael/homebrew.nix`
-- **Homebrew activation**: keep `homebrew.onActivation` set to `autoUpdate = false`, `upgrade = false`, `cleanup = "none"` unless explicitly asked otherwise.
+- **Homebrew activation**: `homebrew.onActivation` is set to `autoUpdate = true`, `upgrade = true`, and `cleanup = "uninstall"` (declarative sync without wiping app preferences in `~/Library`).
 - **Darwin compatibility**: never import Linux-only modules (`modules/core/packages.nix`, `modules/zrx/*`, `modules/common.nix`) into `modules/darwin/`.
 - **Secrets**: never commit plaintext secrets (CI runs `.github/workflows/gitleaks.yml`). Edit encrypted files with `sops secrets/<file>.yaml` (`SOPS_AGE_KEY_FILE=$HOME/.config/sops/age/keys.txt`).
 - **Commits**: Conventional Commits in French (`feat(scope): ...`, `fix(scope): ...`, `refactor(scope): ...`, `chore(deps): ...`).

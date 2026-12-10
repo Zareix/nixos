@@ -16,14 +16,8 @@
 
 - Compléter `homebrew.casks` dans `hosts/mbp-raphael/homebrew.nix` avec les apps installées manuellement dans `/Applications` (`OrbStack`, `Zed`, `Visual Studio Code`, `Warp`, `Raycast`, `Tailscale`, `Google Chrome`, `Discord`, `Notion`, `BetterDisplay`, `CleanShot X`, `Yaak`, `Bitwarden`, `ProtonVPN`, `Moonlight`, `Transmission`, `JetBrains Toolbox`, `Prism Launcher`, etc.).
 - Optionnel : déclarer les apps Mac App Store (`Xcode`, `Bear`, `Infuse`, `TestFlight`, `Windows App`, etc.) via `homebrew.masApps` (nécessite `mas`).
-- Optionnel : si l'inventaire devient exhaustif, envisager de passer `homebrew.onActivation.cleanup` de `"none"` à `"check"` (ou `"uninstall"`).
 
-## 4. Home Manager, dotfiles & secrets sur macOS
-
-- **Home Manager sur macOS** : décider entre garder `stow-macos.sh` (édition live des dotfiles sans rebuild) ou activer `home-manager.darwinModules.home-manager` (en adaptant `home/raphaelgc.nix` pour `/Users/...` et `home/default.nix` pour séparer `linux` vs `macos`).
-- **Secrets (`sops-nix`)** : envisager de brancher `secrets/home.yaml` sur macOS (ex. `rclone.conf`, `.zshenv`) via `~/.config/sops/age/keys.txt`.
-
-## 5. Petit ménage local
+## 4. Petit ménage local
 
 - Nettoyer les anciens backups `/etc/*.before-nix-darwin` et `/etc/zshrc.backup-before-nix` une fois la config macOS bien rodée.
-- Vérifier le vieux bloc `zerobrew` dans `~/.zshenv` et la ligne `brew shellenv` dans `dotfiles/macos/.zsh/macos.zsh` (désormais redondante avec `nix-darwin`).
+- Vérifier la ligne `brew shellenv` dans `dotfiles/macos/.zsh/macos.zsh` (désormais redondante avec `nix-darwin`) et mettre à jour `Zareix/dotfiles` si tu veux retirer les scripts `stow-*.sh`.
