@@ -12,12 +12,7 @@
 
 - Inspecter les préférences actuelles via `defaults read` (Dock, Finder, clavier, trackpad, captures d'écran…) et ne déclarer dans `modules/darwin/` que celles à conserver en cas de réinstallation.
 
-## 3. Inventaire des apps GUI dans Homebrew
-
-- Compléter `homebrew.casks` dans `hosts/mbp-raphael/homebrew.nix` avec les apps installées manuellement dans `/Applications` (`OrbStack`, `Zed`, `Visual Studio Code`, `Warp`, `Raycast`, `Tailscale`, `Google Chrome`, `Discord`, `Notion`, `BetterDisplay`, `CleanShot X`, `Yaak`, `Bitwarden`, `ProtonVPN`, `Moonlight`, `Transmission`, `JetBrains Toolbox`, `Prism Launcher`, etc.).
-- Optionnel : déclarer les apps Mac App Store (`Xcode`, `Bear`, `Infuse`, `TestFlight`, `Windows App`, etc.) via `homebrew.masApps` (nécessite `mas`).
-
-## 4. Petit ménage local
+## 3. Petit ménage local
 
 - Nettoyer les anciens backups `/etc/*.before-nix-darwin` et `/etc/zshrc.backup-before-nix` une fois la config macOS bien rodée.
 - Vérifier la ligne `brew shellenv` dans `dotfiles/macos/.zsh/macos.zsh` (désormais redondante avec `nix-darwin`) et mettre à jour `Zareix/dotfiles` si tu veux retirer les scripts `stow-*.sh`.
