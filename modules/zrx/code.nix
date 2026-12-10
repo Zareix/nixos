@@ -15,6 +15,7 @@
 
     ${builtins.readFile hostAgentsMd}
   '';
+  combinedAgentsFile = pkgs.writeText "AGENTS.md" combinedAgentsMd;
 in {
   options.zrx.code = {
     enable = lib.mkEnableOption "AI coding agents (OpenCode, Antigravity CLI) and T3 Code prerequisites.";
@@ -30,15 +31,15 @@ in {
 
     users.users.${globals.username}.linger = true;
 
-    systemd.user.settings.Manager.DefaultEnvironment =
-      ''"T3CODE_CLOUDFLARED_PATH=${pkgs.cloudflared}/bin/cloudflared"'';
+    systemd.user.settings.Manager.DefaultEnvironment = ''"T3CODE_CLOUDFLARED_PATH=${pkgs.cloudflared}/bin/cloudflared"'';
 
-    home-manager.users.${globals.username} = hm: {
-      dotfiles.packages = ["agents"];
-
-      home.file.".agents/HOST.md".source = hostAgentsMd;
-      home.file.".gemini/config/skills".source =
-        hm.config.lib.file.mkOutOfStoreSymlink "${hm.config.home.homeDirectory}/.agents/skills";
+    home-manager.users.${globals.username} = {
+      home.file = {
+        ".agents/HOST.md".source = hostAgentsMd;
+        ".gemini/config/AGENTS.md".source = combinedAgentsFile;
+        ".claude/CLAUDE.md".source = combinedAgentsFile;
+        ".codex/AGENTS.md".source = combinedAgentsFile;
+      };
 
       programs.opencode = {
         enable = true;

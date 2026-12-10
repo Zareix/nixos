@@ -7,6 +7,7 @@
     ../core/nix.nix
     ../core/cli-packages.nix
     ./homebrew.nix
+    ./secrets.nix
   ];
 
   nixpkgs.config.allowUnfree = true;

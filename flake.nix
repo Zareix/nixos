@@ -74,7 +74,7 @@
 
     darwinConfigurations = builtins.listToAttrs (map (host: {
         name = host.name;
-        value = nix-darwin.lib.darwinSystem {
+        value = nix-darwin.lib.darwinSystem rec {
           specialArgs = {
             inherit inputs globals;
             pkgs-unstable = import nixpkgs-unstable {
@@ -89,7 +89,13 @@
             {
               nixpkgs.hostPlatform = host.system;
             }
+            inputs.sops-nix.darwinModules.sops
             ./modules/darwin
+            inputs.home-manager.darwinModules.home-manager
+            ./modules/home-manager.nix
+            {
+              home-manager.extraSpecialArgs = specialArgs;
+            }
             ./hosts/${host.name}
           ];
         };

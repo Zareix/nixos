@@ -37,7 +37,6 @@
     shfmt
     sops
     sqlc
-    stow
     uv
     wget
     zoxide
