@@ -9,9 +9,15 @@
 }: let
   cfg = config.zrx.code;
   commonAgentsMd = inputs.dotfiles + "/agents/.agents/AGENTS.md";
+  ponytailLiteMd = import ../../home/agents/ponytail-lite.nix {
+    inherit lib;
+    inherit (inputs) ponytail;
+  };
   hostAgentsMd = ../../home/agents/HOST.md;
   combinedAgentsMd = ''
     ${builtins.readFile commonAgentsMd}
+
+    ${ponytailLiteMd}
 
     ${builtins.readFile hostAgentsMd}
   '';
@@ -50,6 +56,7 @@ in {
           autoupdate = false;
           instructions = [
             "~/.agents/AGENTS.md"
+            "~/.agents/PONYTAIL.md"
             "~/.agents/HOST.md"
           ];
         };

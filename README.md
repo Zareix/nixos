@@ -62,13 +62,18 @@ sops-nix decrypts secrets automatically using `/etc/ssh/ssh_host_ed25519_key`. N
 From your workstation (builds directly on each target host via `remoteBuild = true`, with automatic magic rollback):
 
 ```sh
-nix flake update          # optional: update inputs
-deploy                    # deploy all NixOS nodes (luna, jupiter)
-deploy .#luna             # deploy a single node
+nix flake update              # optional: update inputs
+deploy                        # deploy all NixOS nodes (luna, jupiter)
+deploy .#luna                 # deploy a single node
 deploy --dry-activate .#luna  # preview changes without activating
 ```
 
+> [!NOTE]
+> `deploy` builds and activates directly from your local flake without touching `/etc/nixos` on the target hosts. If you later switch locally on a host, always run `git -C /etc/nixos pull` first so you don't roll back to an older commit.
+
 ### NixOS (local fallback on the host)
+
+Uses `NH_FLAKE=/etc/nixos` by default (`programs.nh.flake`).
 
 On the first machine:
 
@@ -76,7 +81,7 @@ On the first machine:
 cd /etc/nixos
 git pull
 nix flake update
-nh os switch . --ask
+nh os switch --ask
 git add .
 git commit -m "chore: update"
 git push
@@ -85,9 +90,8 @@ git push
 On other machines:
 
 ```sh
-cd /etc/nixos
-git pull
-nh os switch .
+git -C /etc/nixos pull
+nh os switch
 ```
 
 ### macOS (`nix-darwin`)
