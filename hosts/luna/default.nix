@@ -28,13 +28,21 @@
     RebootWatchdogSec = "10s";
   };
 
-  services.xserver.xkb = {
-    layout = "fr";
-    variant = "";
-  };
-  console.keyMap = "fr";
-
   networking.networkmanager.enable = true;
+  networking = {
+    interfaces = {
+      eno1.ipv4.addresses = [
+        {
+          address = "192.168.0.99";
+          prefixLength = 24;
+        }
+      ];
+    };
+    defaultGateway = {
+      interface = "eno1";
+      address = "192.168.0.1";
+    };
+  };
 
   system.stateVersion = "24.05";
 }

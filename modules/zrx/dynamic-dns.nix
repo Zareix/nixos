@@ -22,30 +22,55 @@ in {
     };
 
     systemd.services."dynamic-dns" = {
+      wants = ["network-online.target"];
+      after = ["network-online.target"];
+      path = with pkgs; [coreutils curl git gnugrep gnused jq];
       script = ''
-        set -eu
+        set -euo pipefail
 
+        # shellcheck disable=SC1090
         source ~/.zshenv
-        ${pkgs.git}/bin/git clone https://Zareix:$GITHUB_TOKEN@github.com/Zareix/terraform.git /tmp/dynamic_dns || \
-          ${pkgs.git}/bin/git -C /tmp/dynamic_dns pull
-        cd /tmp/dynamic_dns || exit 1
+        if [ -z "''${GITHUB_TOKEN:-}" ]; then
+          echo "GITHUB_TOKEN is not set" >&2
+          exit 1
+        fi
+        export GITHUB_TOKEN
 
-        STORED_IP=$(grep -Po '^reverse_proxy_public_ip *= *"\K[^"]*' terraform.tfvars)
-        NEW_IP=$(${pkgs.curl}/bin/curl -s https://api.ipify.org?format=json | grep -Po '"ip"\s*:\s*"\K[^"]*')
+        WORK_DIR="/var/lib/dynamic-dns/repo"
+        REPO_URL="https://github.com/Zareix/terraform.git"
+        GIT_CRED_HELPER='!f() { printf "username=Zareix\npassword=%s\n" "$GITHUB_TOKEN"; }; f'
+        GIT_AUTH_ARGS=(-c "credential.https://github.com.helper=" -c "credential.https://github.com.helper=$GIT_CRED_HELPER")
+
+        if [ -d "$WORK_DIR/.git" ]; then
+          git -C "$WORK_DIR" remote set-url origin "$REPO_URL"
+          git -C "$WORK_DIR" "''${GIT_AUTH_ARGS[@]}" pull --ff-only
+        else
+          git "''${GIT_AUTH_ARGS[@]}" clone "$REPO_URL" "$WORK_DIR"
+        fi
+
+        NEW_IP=$(curl -fsS --max-time 15 'https://api.ipify.org?format=json' | jq -r '.ip // empty')
+        if ! [[ "$NEW_IP" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
+          echo "Invalid IPv4 address received: '$NEW_IP'" >&2
+          exit 1
+        fi
+
+        STORED_IP=$(grep -Po '^reverse_proxy_public_ip *= *"\K[^"]*' "$WORK_DIR/terraform.tfvars")
 
         if [ "$STORED_IP" != "$NEW_IP" ]; then
-            echo "IP address changed from $STORED_IP to $NEW_IP. Updating..."
-            sed -i.bak -E "s/^(reverse_proxy_public_ip *= *\").*(\")/\1$NEW_IP\2/" terraform.tfvars
-            ${pkgs.git}/bin/git add terraform.tfvars
-            ${pkgs.git}/bin/git commit -m "chore: Update reverse proxy public IP"
-            ${pkgs.git}/bin/git push
+          echo "IP address changed from $STORED_IP to $NEW_IP. Updating..."
+          sed -i -E "s/^(reverse_proxy_public_ip *= *\").*(\")/\1$NEW_IP\2/" "$WORK_DIR/terraform.tfvars"
+          git -C "$WORK_DIR" add terraform.tfvars
+          git -C "$WORK_DIR" commit -m "chore: Update reverse proxy public IP"
+          git -C "$WORK_DIR" "''${GIT_AUTH_ARGS[@]}" push
         else
-            echo "IP address unchanged. No update needed."
+          echo "IP address unchanged. No update needed."
         fi
       '';
       serviceConfig = {
         Type = "oneshot";
         User = globals.username;
+        StateDirectory = "dynamic-dns";
+        StateDirectoryMode = "0700";
       };
     };
   };

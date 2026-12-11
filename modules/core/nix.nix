@@ -1,4 +1,8 @@
-{globals, ...}: {
+{
+  globals,
+  lib,
+  ...
+}: {
   nix.settings = {
     trusted-users = [globals.username];
     experimental-features = [
@@ -19,6 +23,7 @@
 
     nh = {
       enable = true;
+      flake = lib.mkDefault "/etc/nixos";
       clean.enable = true;
       clean.extraArgs = "--keep-since 14d --keep 3";
     };

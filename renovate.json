@@ -3,14 +3,5 @@
   "extends": ["config:recommended"],
   "nix": {
     "enabled": true
-  },
-  "customManagers": [
-    {
-      "customType": "regex",
-      "fileMatch": [".github/workflows/.*\\.yml$"],
-      "matchStrings": ["  TAILSCALE_VERSION: (?<currentValue>.*?)\\n"],
-      "depNameTemplate": "tailscale/tailscale",
-      "datasourceTemplate": "github-releases"
-    }
-  ]
+  }
 }

@@ -28,7 +28,6 @@
     just
     ncdu
     nixd
-    nixfmt
     oha
     opentofu
     rclone
@@ -42,6 +41,7 @@
     uv
     wget
     zoxide
+    zsh-powerlevel10k
 
     pkgs-unstable.wrangler
   ];

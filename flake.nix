@@ -63,6 +63,14 @@
         touch $out
       '';
 
+    mkAlejandraCheck = pkgs:
+      pkgs.runCommand "alejandra-check" {
+        nativeBuildInputs = [pkgs.alejandra];
+      } ''
+        alejandra --check ${self}
+        touch $out
+      '';
+
     hosts = [
       {
         name = "default";
@@ -165,10 +173,12 @@
       x86_64-linux =
         (deployPkgs.deploy-rs.lib.deployChecks self.deploy)
         // {
+          alejandra = mkAlejandraCheck nixpkgs.legacyPackages.x86_64-linux;
           statix = mkStatixCheck nixpkgs.legacyPackages.x86_64-linux;
           deadnix = mkDeadnixCheck nixpkgs.legacyPackages.x86_64-linux;
         };
       aarch64-darwin = {
+        alejandra = mkAlejandraCheck nixpkgs-darwin.legacyPackages.aarch64-darwin;
         statix = mkStatixCheck nixpkgs-darwin.legacyPackages.aarch64-darwin;
         deadnix = mkDeadnixCheck nixpkgs-darwin.legacyPackages.aarch64-darwin;
       };

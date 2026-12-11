@@ -22,9 +22,20 @@ in {
       package = cfg.dockerPkg;
       liveRestore = true;
       daemon.settings = {
-        dns = ["100.100.100.100" "1.1.1.1"];
+        dns = lib.optional config.services.tailscale.enable "100.100.100.100" ++ ["1.1.1.1"];
       };
     };
+
+    sops.secrets.docker_config = {
+      sopsFile = ../../secrets/home.yaml;
+      path = "/home/${globals.username}/.docker/config.json";
+      owner = globals.username;
+      mode = "0600";
+    };
+
+    environment.systemPackages = [pkgs.docker-buildx];
+
+    home-manager.users.${globals.username}.home.file.".docker/cli-plugins/docker-buildx".source = "${pkgs.docker-buildx}/libexec/docker/cli-plugins/docker-buildx";
 
     users.users.${globals.username}.extraGroups = ["docker"];
 
@@ -32,7 +43,9 @@ in {
       wants =
         ["network-online.target"]
         ++ lib.optional config.services.tailscale.enable "tailscaled.service";
-      after = ["network-online.target" "tailscaled.service"];
+      after =
+        ["network-online.target"]
+        ++ lib.optional config.services.tailscale.enable "tailscaled.service";
     };
 
     systemd.services.docker-socket-refresh = {
@@ -56,16 +69,16 @@ in {
         if [ "$(${pkgs.coreutils}/bin/cat "$stamp")" = "$ino" ]; then exit 0; fi
         echo "$ino" > "$stamp"
 
-        targets=""
+        targets=()
         for id in $($docker ps -q); do
           if $docker inspect -f '{{range .Mounts}}{{.Source}}{{"\n"}}{{end}}' "$id" \
               | ${pkgs.gnugrep}/bin/grep -qxE '/run|/var/run|/run/docker\.sock|/var/run/docker\.sock'; then
-            targets="$targets $($docker inspect -f '{{.Name}}' "$id")"
+            targets+=("$id")
           fi
         done
-        if [ -n "$targets" ]; then
-          echo "socket docker recréé -> restart de:$targets"
-          $docker restart $targets
+        if (( ''${#targets[@]} > 0 )); then
+          echo "socket docker recréé -> restart de: ''${targets[*]}"
+          "$docker" restart "''${targets[@]}"
         fi
       '';
     };

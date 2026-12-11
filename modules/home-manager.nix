@@ -7,7 +7,7 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    backupFileExtension = "ha-bak";
+    backupFileExtension = "hm-bak";
     users =
       {
         ${globals.username} = {

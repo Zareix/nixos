@@ -12,8 +12,6 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  nix.settings.trusted-users = ["root"];
-
   programs.nh.flake = "/Users/${globals.username}/nixos";
 
   system.primaryUser = globals.username;

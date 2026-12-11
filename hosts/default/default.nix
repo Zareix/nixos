@@ -2,7 +2,6 @@
   zrx = {
     docker.enable = true;
     tailscale.enable = false;
-    nfsClient.enable = false;
   };
 
   # Placeholder defaults so `nix flake check` (and `deploy`) can evaluate this template host

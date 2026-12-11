@@ -16,15 +16,5 @@
       ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin ["macos"];
   };
 
-  home = {
-    packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux (with pkgs; [
-      docker-buildx
-    ]);
-
-    file = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-      ".docker/cli-plugins/docker-buildx".source = "${pkgs.docker-buildx}/libexec/docker/cli-plugins/docker-buildx";
-    };
-
-    stateVersion = "23.11";
-  };
+  home.stateVersion = "23.11";
 }

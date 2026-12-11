@@ -14,14 +14,22 @@
     };
   };
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot = {
+    loader = {
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+    };
 
-  services.xserver.xkb = {
-    layout = "fr";
-    variant = "";
+    # Auto-reboot if kernel panics or the system hangs headlessly
+    kernelParams = [
+      "panic=10"
+      "oops=panic"
+    ];
   };
-  console.keyMap = "fr";
+  systemd.settings.Manager = {
+    RuntimeWatchdogSec = "30s";
+    RebootWatchdogSec = "10s";
+  };
 
   networking.networkmanager.enable = true;
   networking = {

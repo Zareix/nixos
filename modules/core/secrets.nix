@@ -5,18 +5,6 @@
       neededForUsers = true;
     };
 
-    "crowdsec-firewall-bouncer-api-key" = {
-      sopsFile = ../../secrets/common.yaml;
-      neededForUsers = true;
-    };
-
-    docker_config = {
-      sopsFile = ../../secrets/home.yaml;
-      path = "/home/${globals.username}/.docker/config.json";
-      owner = globals.username;
-      mode = "0600";
-    };
-
     zshenv = {
       sopsFile = ../../secrets/home.yaml;
       path = "/home/${globals.username}/.zshenv";
