@@ -1,4 +1,4 @@
-{...}: {
+_: {
   homebrew = {
     taps = [
       "anomalyco/tap"

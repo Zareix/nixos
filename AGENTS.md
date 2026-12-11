@@ -5,12 +5,12 @@ Nix Flake managing NixOS Linux servers (`x86_64-linux`) and macOS Apple Silicon 
 ## Architecture
 
 - `flake.nix` / `flake.lock`:
-  - Inputs: `nixpkgs` (`nixos-26.11`), `nixpkgs-darwin` (`nixpkgs-26.11`), `nixpkgs-unstable`, `nix-darwin` (`nix-darwin-26.11`), `home-manager` (`release-26.11`), `sops-nix`, `dotfiles` (`github:Zareix/dotfiles`).
-  - Outputs: `nixosConfigurations` (`default`, `luna`, `jupiter`) and `darwinConfigurations` (`mbp-raphael`).
+  - Inputs: `nixpkgs` (`nixos-26.11`), `nixpkgs-darwin` (`nixpkgs-26.11`), `nixpkgs-unstable`, `nix-darwin` (`nix-darwin-26.11`), `home-manager` (`release-26.11`), `sops-nix`, `nix-index-database`, `deploy-rs`, `dotfiles` (`github:Zareix/dotfiles`).
+  - Outputs: `nixosConfigurations` (`default`, `luna`, `jupiter`), `darwinConfigurations` (`mbp-raphael`), `deploy` (`luna`, `jupiter` with `remoteBuild = true`), and `checks.<system>` (`statix`, `deadnix`, plus `deploy-rs` checks on `x86_64-linux`).
 - `vars.nix`: shared globals (`username = "raphaelgc"`).
 - `modules/common.nix`: recursively auto-imports all `.nix` files in `modules/core/` and `modules/zrx/` on every NixOS host. Any new file placed in those directories is automatically loaded by all NixOS hosts.
 - `modules/core/`:
-  - Shared (NixOS + macOS): `nix.nix` (Nix settings, `direnv`/`nix-direnv`, & `nh` config), `cli-packages.nix` (cross-platform CLI tools).
+  - Shared (NixOS + macOS): `nix.nix` (Nix settings, `direnv`/`nix-direnv`, `nh`, & `nix-index-database` + `comma` config), `cli-packages.nix` (cross-platform CLI tools).
   - NixOS-only: `packages.nix` (Linux tools, `nix-ld`, `tmux`, `zsh`), `user.nix`, `network.nix`, `locale.nix`, `secrets.nix`.
 - `modules/zrx/`: opt-in NixOS feature modules (`zrx.code`, `zrx.crowdsec`, `zrx.docker`, `zrx.dyndns`, `zrx.incus`, `zrx.nfsClient`, `zrx.shareServer`, `zrx.tailscale`).
 - `modules/darwin/`: macOS `nix-darwin` base (`default.nix` imports `../core/nix.nix`, `../core/cli-packages.nix`, `./homebrew.nix`, `./secrets.nix`; sets `programs.nh.flake`, Touch ID for `sudo`, and `programs.zsh`).
@@ -21,6 +21,7 @@ Nix Flake managing NixOS Linux servers (`x86_64-linux`) and macOS Apple Silicon 
 ## Commands
 
 - **Format Nix files**: `alejandra .` (format modified `.nix` files before finishing).
+- **Lint Nix files**: `statix check .` and `deadnix --fail .` (configured via `statix.toml`; also exposed as `nix build --no-link .#checks.aarch64-darwin.statix .#checks.aarch64-darwin.deadnix`).
 - **Track new files for flakes**: `git add -N <file>` (Nix flakes ignore untracked files).
 - **Dry-build macOS host**:
   ```sh
@@ -39,8 +40,14 @@ Nix Flake managing NixOS Linux servers (`x86_64-linux`) and macOS Apple Silicon 
   nix eval --raw .#nixosConfigurations.luna.config.system.build.toplevel.drvPath
   nix eval --raw .#nixosConfigurations.jupiter.config.system.build.toplevel.drvPath
   ```
-  *(Note: `default` is a minimal template without `hardware-configuration.nix`, so root filesystem and bootloader assertions are expected.)*
-- **Apply NixOS host** (on the Linux host in `/etc/nixos`): `nh os switch .`
+  *(Note: `default` is a minimal template host using `lib.mkDefault` placeholders for root filesystem/bootloader so `nix flake check` succeeds.)*
+- **Run all flake checks**: `nix flake check` (runs `statix`, `deadnix`, and evaluates all NixOS configurations).
+- **Deploy NixOS hosts remotely** (from macOS or another host, builds on target):
+  ```sh
+  deploy              # all NixOS hosts (luna, jupiter)
+  deploy .#luna       # single host
+  ```
+- **Apply NixOS host locally** (on the Linux host in `/etc/nixos`): `nh os switch .`
 - **Update a single input** (e.g. `dotfiles`): `nix flake update dotfiles`
 
 ## Conventions & Guardrails

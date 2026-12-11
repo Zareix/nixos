@@ -33,7 +33,7 @@
   # Partages de répertoires de l'hôte montés dans l'invité (9p ou virtiofs).
   # Les fichiers restent lisibles sur l'hôte : un restic hôte les sauvegarde
   # normalement, sans lire d'image disque.
-  shareSetup = name: vm:
+  shareSetup = vm:
     lib.concatMapStringsSep "\n" (share: ''
       ${incus} config device list "$name" | ${grep} -qx "${share.name}" \
         || ${incus} config device add "$name" ${share.name} disk source=${share.source} path=${share.path} \
@@ -68,7 +68,7 @@
       ${incus} config set "$name" limits.memory=${vm.memory}
       ${incus} config set "$name" boot.autostart=true
 
-      ${shareSetup name vm}
+      ${shareSetup vm}
 
       ${incus} start "$name" || true
     '';
@@ -185,7 +185,7 @@ in {
             };
           }
         ];
-        profiles = profiles;
+        inherit profiles;
       };
     };
 

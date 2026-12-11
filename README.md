@@ -57,7 +57,18 @@ sops-nix decrypts secrets automatically using `/etc/ssh/ssh_host_ed25519_key`. N
 
 ## Update
 
-### NixOS
+### NixOS (remote via `deploy-rs`)
+
+From your workstation (builds directly on each target host via `remoteBuild = true`, with automatic magic rollback):
+
+```sh
+nix flake update          # optional: update inputs
+deploy                    # deploy all NixOS nodes (luna, jupiter)
+deploy .#luna             # deploy a single node
+deploy --dry-activate .#luna  # preview changes without activating
+```
+
+### NixOS (local fallback on the host)
 
 On the first machine:
 

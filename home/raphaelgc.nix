@@ -13,7 +13,7 @@ in {
   dotfiles.packages = ["agents"];
 
   home = {
-    username = globals.username;
+    inherit (globals) username;
     homeDirectory =
       if pkgs.stdenv.hostPlatform.isDarwin
       then "/Users/${globals.username}"

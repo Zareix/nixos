@@ -11,14 +11,18 @@
     crowdsec.enable = true;
   };
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot = {
+    loader = {
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+    };
 
-  # Auto-reboot if kernel panics or the system hangs headlessly
-  boot.kernelParams = [
-    "panic=10"
-    "oops=panic"
-  ];
+    # Auto-reboot if kernel panics or the system hangs headlessly
+    kernelParams = [
+      "panic=10"
+      "oops=panic"
+    ];
+  };
   systemd.settings.Manager = {
     RuntimeWatchdogSec = "30s";
     RebootWatchdogSec = "10s";

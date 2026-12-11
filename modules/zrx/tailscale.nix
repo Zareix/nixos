@@ -12,11 +12,14 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    services.tailscale.enable = true;
-    services.tailscale.package = pkgs-unstable.tailscale;
-
-    services.tailscale.extraUpFlags = ["--stateful-filtering=false"];
-    services.tailscale.openFirewall = true;
-    services.resolved.settings.Resolve.DNSStubListener = false;
+    services = {
+      tailscale = {
+        enable = true;
+        package = pkgs-unstable.tailscale;
+        extraUpFlags = ["--stateful-filtering=false"];
+        openFirewall = true;
+      };
+      resolved.settings.Resolve.DNSStubListener = false;
+    };
   };
 }

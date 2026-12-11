@@ -12,6 +12,8 @@
     bat
     bitwarden-cli
     btop
+    deadnix
+    deploy-rs
     eza
     fastfetch
     ffmpeg
@@ -36,6 +38,7 @@
     shfmt
     sops
     sqlc
+    statix
     uv
     wget
     zoxide

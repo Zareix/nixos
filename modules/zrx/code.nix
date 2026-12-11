@@ -22,12 +22,14 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    environment.localBinInPath = true;
-    environment.variables.T3CODE_CLOUDFLARED_PATH = "${pkgs.cloudflared}/bin/cloudflared";
-    environment.systemPackages = [
-      pkgs.nodejs
-      pkgs.cloudflared
-    ];
+    environment = {
+      localBinInPath = true;
+      variables.T3CODE_CLOUDFLARED_PATH = "${pkgs.cloudflared}/bin/cloudflared";
+      systemPackages = [
+        pkgs.nodejs
+        pkgs.cloudflared
+      ];
+    };
 
     users.users.${globals.username}.linger = true;
 
