@@ -5,7 +5,7 @@ Nix Flake managing NixOS Linux servers (`x86_64-linux`) and macOS Apple Silicon 
 ## Architecture
 
 - `flake.nix` / `flake.lock`:
-  - Inputs: `nixpkgs` (`nixos-26.11`), `nixpkgs-darwin` (`nixpkgs-26.11`), `nixpkgs-unstable`, `nix-darwin` (`nix-darwin-26.11`), `home-manager` (`release-26.11`), `sops-nix`, `nix-index-database`, `deploy-rs`, `dotfiles` (`github:Zareix/dotfiles`).
+  - Inputs: `nixpkgs` (`nixos-26.11`), `nixpkgs-darwin` (`nixpkgs-26.11`), `nixpkgs-unstable`, `nix-darwin` (`nix-darwin-26.11`), `home-manager` (`release-26.11`), `sops-nix`, `nix-index-database`, `deploy-rs`, `ponytail`.
   - Outputs: `nixosConfigurations` (`default`, `luna`, `jupiter`), `darwinConfigurations` (`mbp-raphael`), `deploy` (`luna`, `jupiter` with `remoteBuild = true`), and `checks.<system>` (`alejandra`, `statix`, `deadnix`, plus `deploy-rs` checks on `x86_64-linux`).
 - `vars.nix`: shared globals (`username = "raphaelgc"`).
 - `modules/common.nix`: recursively auto-imports all `.nix` files in `modules/core/` and `modules/zrx/` on every NixOS host. Any new file placed in those directories is automatically loaded by all NixOS hosts.
@@ -15,7 +15,7 @@ Nix Flake managing NixOS Linux servers (`x86_64-linux`) and macOS Apple Silicon 
 - `modules/zrx/`: opt-in NixOS feature modules (`zrx.code`, `zrx.crowdsec`, `zrx.docker`, `zrx.dyndns`, `zrx.shareServer`, `zrx.tailscale`).
 - `modules/darwin/`: macOS `nix-darwin` base (`default.nix` imports `../core/nix.nix`, `../core/cli-packages.nix`, `./homebrew.nix`, `./secrets.nix`; sets `programs.nh.flake`, Touch ID for `sudo`, and `programs.zsh`).
 - `hosts/<name>/`: host-specific configuration (`luna`, `jupiter`, `default`, `mbp-raphael` with `homebrew.nix`).
-- `home/` & `modules/home-manager.nix`: Home Manager configuration shared between NixOS and macOS, consuming `inputs.dotfiles.homeManagerModules.default` (`home/default.nix` handles OS packages `linux` vs `macos`; `home/raphaelgc.nix` deploys `agents` and cross-platform AI agent symlinks for Gemini, Claude, Codex, and OpenCode). On NixOS hosts with `zrx.code.enable = true`, `home/agents/HOST.md` is also deployed and combined into the agent instructions files.
+- `home/` & `modules/home-manager.nix`: Home Manager configuration shared between NixOS and macOS (`home/default.nix` configures `fastfetch`, `nano`, and imports `home/git.nix` + `home/zsh.nix` with Powerlevel10k assets in `home/zsh/`; `home/raphaelgc.nix` deploys `home/agents/` instructions, cross-platform + Darwin skills, and AI agent symlinks for Gemini, Claude, Codex, and OpenCode). On NixOS hosts with `zrx.code.enable = true`, `home/agents/HOST.md` is also deployed and combined into the agent instructions files.
 - `secrets/` & `.sops.yaml`: `sops-nix` encrypted secrets (`common.yaml`, `home.yaml`), deployed on NixOS (`modules/core/secrets.nix`) and macOS (`modules/darwin/secrets.nix`, deploying `.zshenv` and `rclone.conf` via `~/.config/sops/age/keys.txt`).
 
 ## Commands
@@ -48,7 +48,7 @@ Nix Flake managing NixOS Linux servers (`x86_64-linux`) and macOS Apple Silicon 
   deploy .#luna       # single host
   ```
 - **Apply NixOS host locally** (on the Linux host in `/etc/nixos`): `nh os switch .`
-- **Update a single input** (e.g. `dotfiles`): `nix flake update dotfiles`
+- **Update a single input** (e.g. `ponytail`): `nix flake update ponytail`
 
 ## Conventions & Guardrails
 

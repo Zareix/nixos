@@ -62,6 +62,10 @@
     tmux = {
       enable = true;
       clock24 = true;
+      terminal = "tmux-256color";
+      extraConfig = ''
+        set -ga terminal-overrides ",*:Tc"
+      '';
     };
   };
 }

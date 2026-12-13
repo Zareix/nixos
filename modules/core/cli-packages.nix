@@ -15,7 +15,6 @@
     deadnix
     deploy-rs
     eza
-    fastfetch
     ffmpeg
     fzf
     gh
@@ -40,8 +39,6 @@
     statix
     uv
     wget
-    zoxide
-    zsh-powerlevel10k
 
     pkgs-unstable.wrangler
   ];

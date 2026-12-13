@@ -22,21 +22,6 @@
         "type": "github"
       }
     },
-    "dotfiles": {
-      "locked": {
-        "lastModified": 1796948980,
-        "narHash": "sha256-SHyaL/gA0FF2+nFIdHGCzybCMJzdBGn8t7/xqi5gkLg=",
-        "owner": "Zareix",
-        "repo": "dotfiles",
-        "rev": "3693ab0a43611a83bc0aaf5cb0ece4de2fb6dada",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Zareix",
-        "repo": "dotfiles",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -182,7 +167,6 @@
     "root": {
       "inputs": {
         "deploy-rs": "deploy-rs",
-        "dotfiles": "dotfiles",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",

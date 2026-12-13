@@ -8,7 +8,7 @@
   ...
 }: let
   cfg = config.zrx.code;
-  commonAgentsMd = inputs.dotfiles + "/agents/.agents/AGENTS.md";
+  commonAgentsMd = ../../home/agents/AGENTS.md;
   ponytailLiteMd = import ../../home/agents/ponytail-lite.nix {
     inherit lib;
     inherit (inputs) ponytail;
