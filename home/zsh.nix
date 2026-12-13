@@ -67,15 +67,7 @@ in {
         python = "python3";
       }
       // lib.optionalAttrs isDarwin {
-        bwsession = "bwses";
-        bwunlock = "bwses";
-        oif = "open .";
-        ofd = "open .";
         rm = "trash";
-        brew-update = "brew update && brew upgrade && brew cleanup";
-        bumpversion = "${config.home.homeDirectory}/Developer/PROJECTS/bump-version/bin/bump-version";
-        bump-version = "bumpversion";
-        bump = "bumpversion";
       };
 
     initContent = lib.mkMerge [
@@ -234,33 +226,6 @@ in {
         # sops
         export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
 
-        function pfd() {
-          osascript 2>/dev/null <<EOF
-            tell application "Finder"
-              return POSIX path of (insertion location as alias)
-            end tell
-        EOF
-        }
-
-        function cdf() {
-          cd "$(pfd)"
-        }
-
-        function clipcopy() {
-          pbcopy <"''${1:-/dev/stdin}"
-        }
-
-        function copypath {
-          local file="''${1:-.}"
-          [[ $file = /* ]] || file="$PWD/$file"
-          print -n "''${file:a}" | clipcopy || return 1
-          echo "\"''${file:a}\" copied to clipboard."
-        }
-
-        function bwses() {
-          BW_SESSION=$(bw unlock --raw)
-          export BW_SESSION
-        }
       ''))
 
       (lib.mkOrder 1500 ''
