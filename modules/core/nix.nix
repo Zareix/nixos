@@ -1,6 +1,7 @@
 {
   globals,
   lib,
+  pkgs,
   ...
 }: {
   nix.settings = {
@@ -19,6 +20,10 @@
       enable = true;
       enableZshIntegration = true;
       nix-direnv.enable = true;
+      settings.whitelist.prefix =
+        if pkgs.stdenv.hostPlatform.isDarwin
+        then ["/Users/${globals.username}/Developer/PROJECTS"]
+        else ["/data/dev"];
     };
 
     nh = {

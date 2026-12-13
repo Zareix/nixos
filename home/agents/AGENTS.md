@@ -8,6 +8,8 @@ Always respond in the language the user writes in (detect it from their request)
 
 Use ripgrep (`rg`) instead of `grep` for all text/code searches.
 
+When a repository contains a `flake.nix`, run toolchain, build, test, and lint commands via `direnv exec . <cmd>` (fall back to `nix develop -c <cmd>` if `.envrc` is missing or blocked).
+
 If you are a strong model (e.g., Astra, Opus, Neon...), delegate tasks with detailed plans to weaker/faster models (e.g., `gemini-4-hydrogen`, `glm-5.3-flash`, `deepseek-v4.1-flash`...) to save usage.
 
 Keep replies terse and direct: no filler, pleasantries, intros, or wrap-ups.

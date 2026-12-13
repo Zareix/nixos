@@ -207,16 +207,6 @@ in {
         # Load libpq
         export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
-        # pnpm
-        export PNPM_HOME="$HOME/Library/pnpm"
-        case ":$PATH:" in
-          *":$PNPM_HOME:"*) ;;
-          *) export PATH="$PNPM_HOME:$PATH" ;;
-        esac
-
-        # Java
-        export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
-
         # go
         export GOPATH="$HOME/go"
         export PATH="$GOPATH/bin:$PATH"
