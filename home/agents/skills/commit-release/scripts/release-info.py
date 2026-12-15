@@ -72,7 +72,7 @@ def cargo_source_versions(root):
     """
     p = root / "Cargo.toml"
     if not p.is_file():
-        return []
+        return [], False
     text = p.read_text()
     lines = text.splitlines()
     found = []
@@ -302,7 +302,10 @@ for f, name, trigger, on_tag, relevant, vsrc in workflows:
 out.append("")
 out.append(
     "release_version_source: "
-    + next((v for *_, v in workflows if relevant and v), "inconnu — lire le workflow")
+    + next(
+        (v for *_, rel_flag, v in workflows if rel_flag and v),
+        "inconnu — lire le workflow",
+    )
 )
 if warnings:
     out.append("warnings:")
