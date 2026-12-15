@@ -1,5 +1,5 @@
 ---
-name: Commit & Release
+name: commit-release
 description: Commiter proprement en Conventional Commits, bumper la version de l'app si nécessaire, puis pousser la branche et le tag seulement quand la release GitHub Actions se déclenche sur tag.
 ---
 
