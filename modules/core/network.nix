@@ -1,12 +1,18 @@
-{meta, ...}: {
+{
+  meta,
+  globals,
+  ...
+}: {
   networking.firewall.enable = false;
 
   services.openssh = {
     enable = true;
     settings = {
       X11Forwarding = false;
-      PermitRootLogin = "prohibit-password";
+      PermitRootLogin = "no";
       PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      AllowUsers = [globals.username];
     };
     openFirewall = true;
   };
