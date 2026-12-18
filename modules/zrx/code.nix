@@ -37,6 +37,43 @@ in {
       ];
     };
 
+    programs.nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        # Headless Chromium / Chrome (Playwright, T3 browser, etc.)
+        alsa-lib
+        at-spi2-atk
+        at-spi2-core
+        atk
+        cairo
+        cups
+        dbus
+        expat
+        fontconfig
+        freetype
+        glib
+        gtk3
+        libGL
+        libdrm
+        libgbm
+        libx11
+        libxcb
+        libxcomposite
+        libxdamage
+        libxext
+        libxfixes
+        libxkbcommon
+        libxrandr
+        mesa
+        nspr
+        nss
+        pango
+        stdenv.cc.cc.lib
+        systemd
+        zlib
+      ];
+    };
+
     users.users.${globals.username}.linger = true;
 
     systemd.user.settings.Manager.DefaultEnvironment = ''"T3CODE_CLOUDFLARED_PATH=${pkgs.cloudflared}/bin/cloudflared"'';

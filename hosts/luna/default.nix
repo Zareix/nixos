@@ -28,8 +28,8 @@
     RebootWatchdogSec = "10s";
   };
 
-  networking.networkmanager.enable = true;
   networking = {
+    useDHCP = false;
     interfaces = {
       eno1.ipv4.addresses = [
         {

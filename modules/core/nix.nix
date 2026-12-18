@@ -6,16 +6,19 @@
 }: {
   nix = {
     optimise.automatic = true;
-    settings = {
-      trusted-users = [globals.username];
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-      keep-outputs = true;
-      keep-derivations = true;
-      download-buffer-size = 524288000;
-    };
+    settings =
+      {
+        trusted-users = [globals.username];
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        download-buffer-size = 524288000;
+      }
+      // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+        keep-outputs = true;
+        keep-derivations = true;
+      };
   };
 
   programs = {

@@ -21,21 +21,17 @@
     git-crypt
     git-filter-repo
     go-task
-    golangci-lint
-    hadolint
     jq
     just
     ncdu
     nixd
     oha
-    opentofu
     rclone
     restic
     ripgrep
     shellcheck
     shfmt
     sops
-    sqlc
     statix
     uv
     wget
