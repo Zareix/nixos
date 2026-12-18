@@ -8,12 +8,15 @@
     git
     glib
     gnupg
+    lm_sensors
     nano
     nettools
     nixos-generators
+    nvme-cli
     openssh
     openssl
     rustup
+    smartmontools
     unzip
     zsh
 
