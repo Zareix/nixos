@@ -1,6 +1,5 @@
 {
   pkgs,
-  globals,
   config,
   lib,
   ...
@@ -12,6 +11,10 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
+    sops.secrets.dynamic-dns-github-token = {
+      sopsFile = ../../secrets/luna.yaml;
+    };
+
     systemd.timers."dynamic-dns" = {
       wantedBy = ["timers.target"];
       timerConfig = {
@@ -28,18 +31,23 @@ in {
       script = ''
         set -euo pipefail
 
-        # shellcheck disable=SC1090
-        source ~/.zshenv
-        if [ -z "''${GITHUB_TOKEN:-}" ]; then
+        GITHUB_TOKEN=$(tr -d '\r\n' < "$CREDENTIALS_DIRECTORY/github_token")
+        if [ -z "$GITHUB_TOKEN" ]; then
           echo "GITHUB_TOKEN is not set" >&2
           exit 1
         fi
         export GITHUB_TOKEN
+        export HOME="$STATE_DIRECTORY"
 
-        WORK_DIR="/var/lib/dynamic-dns/repo"
+        WORK_DIR="$STATE_DIRECTORY/repo"
         REPO_URL="https://github.com/Zareix/terraform.git"
         GIT_CRED_HELPER='!f() { printf "username=Zareix\npassword=%s\n" "$GITHUB_TOKEN"; }; f'
-        GIT_AUTH_ARGS=(-c "credential.https://github.com.helper=" -c "credential.https://github.com.helper=$GIT_CRED_HELPER")
+        GIT_AUTH_ARGS=(
+          -c "credential.https://github.com.helper="
+          -c "credential.https://github.com.helper=$GIT_CRED_HELPER"
+          -c "user.name=Raphaël C."
+          -c "user.email=raphcatarino@gmail.com"
+        )
 
         if [ -d "$WORK_DIR/.git" ]; then
           git -C "$WORK_DIR" remote set-url origin "$REPO_URL"
@@ -60,7 +68,7 @@ in {
           echo "IP address changed from $STORED_IP to $NEW_IP. Updating..."
           sed -i -E "s/^(reverse_proxy_public_ip *= *\").*(\")/\1$NEW_IP\2/" "$WORK_DIR/terraform.tfvars"
           git -C "$WORK_DIR" add terraform.tfvars
-          git -C "$WORK_DIR" commit -m "chore: Update reverse proxy public IP"
+          git -C "$WORK_DIR" "''${GIT_AUTH_ARGS[@]}" commit -m "chore: Update reverse proxy public IP"
           git -C "$WORK_DIR" "''${GIT_AUTH_ARGS[@]}" push
         else
           echo "IP address unchanged. No update needed."
@@ -68,9 +76,14 @@ in {
       '';
       serviceConfig = {
         Type = "oneshot";
-        User = globals.username;
+        DynamicUser = true;
         StateDirectory = "dynamic-dns";
         StateDirectoryMode = "0700";
+        LoadCredential = "github_token:${config.sops.secrets.dynamic-dns-github-token.path}";
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateTmp = true;
+        NoNewPrivileges = true;
       };
     };
   };
