@@ -7,4 +7,9 @@
     SystemMaxUse = "500M";
     MaxRetentionSec = "14day";
   };
+
+  zramSwap = {
+    enable = true;
+    memoryPercent = 25;
+  };
 }
