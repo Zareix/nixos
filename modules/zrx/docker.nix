@@ -21,8 +21,17 @@ in {
       enable = true;
       package = cfg.dockerPkg;
       liveRestore = true;
+      autoPrune = {
+        enable = true;
+        dates = "daily";
+        flags = ["--all"];
+      };
       daemon.settings = {
         dns = lib.optional config.services.tailscale.enable "100.100.100.100" ++ ["1.1.1.1"];
+        builder.gc = {
+          enabled = true;
+          defaultKeepStorage = "10GB";
+        };
       };
     };
 
