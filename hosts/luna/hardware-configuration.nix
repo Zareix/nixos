@@ -16,6 +16,7 @@
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/21f99bfd-3c4a-4bf9-ac2c-c3969910e463";
     fsType = "ext4";
+    options = ["noatime"];
   };
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/A8F0-4010";
@@ -25,6 +26,7 @@
   fileSystems."/mnt/usbhdd1" = {
     device = "/dev/disk/by-uuid/89c7b709-8627-4a88-b6f6-46a33e98a880";
     fsType = "ext4";
+    options = ["noatime" "nofail" "x-systemd.device-timeout=30"];
   };
 
   swapDevices = [];

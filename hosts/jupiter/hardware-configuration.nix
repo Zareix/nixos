@@ -20,6 +20,7 @@
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/55e6a024-d3a6-4827-b734-32f80119284e";
     fsType = "ext4";
+    options = ["noatime"];
   };
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/BD2B-D0E8";
@@ -30,7 +31,7 @@
   fileSystems."/mnt/mass" = {
     device = "/dev/disk/by-uuid/e59ec576-6efd-4f7f-bd91-b39b6b16ee46";
     fsType = "ext4";
-    options = ["nofail" "defaults" "x-systemd.device-timeout=60" "x-systemd.automount"];
+    options = ["noatime" "nofail" "defaults" "x-systemd.device-timeout=60" "x-systemd.automount"];
   };
 
   swapDevices = [];

@@ -8,6 +8,8 @@
     MaxRetentionSec = "14day";
   };
 
+  services.fstrim.enable = true;
+
   zramSwap = {
     enable = true;
     memoryPercent = 25;
