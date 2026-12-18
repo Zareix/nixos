@@ -87,7 +87,7 @@ in {
     };
 
     sops.secrets.ftpHashedPassword = lib.mkIf cfg.ftp.enable {
-      sopsFile = ../../secrets/common.yaml;
+      sopsFile = ../../secrets/jupiter.yaml;
       neededForUsers = true;
     };
 

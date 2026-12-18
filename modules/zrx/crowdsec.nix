@@ -22,7 +22,7 @@ in {
     };
 
     sops.secrets."crowdsec-firewall-bouncer-api-key" = {
-      sopsFile = ../../secrets/common.yaml;
+      sopsFile = ../../secrets/luna.yaml;
     };
 
     systemd.services.crowdsec-firewall-bouncer = {
