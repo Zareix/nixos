@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: DeterminateSystems/nix-installer-action@v23
       - name: Lint and format checks
         run: nix build --no-link .#checks.x86_64-linux.alejandra .#checks.x86_64-linux.statix .#checks.x86_64-linux.deadnix
       - name: Evaluate flake outputs
