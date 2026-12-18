@@ -38,10 +38,8 @@ in {
           global = {
             "security" = "user";
             "server min protocol" = "SMB3";
-            "smb encrypt" = "required";
-            "bind interfaces only" = "yes";
-            "interfaces" = "eno1 tailscale0 lo";
-            "hosts allow" = "192.168.31. 100.64.0.0/255.192.0.0 127.0.0.1 localhost";
+            "server smb encrypt" = "required";
+            "hosts allow" = "192.168.31. 100.64.0.0/255.192.0.0 fd7a:115c:a1e0::/48 127.0.0.1 localhost";
             "hosts deny" = "0.0.0.0/0";
           };
           share = {
