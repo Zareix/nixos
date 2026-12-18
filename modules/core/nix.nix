@@ -4,15 +4,18 @@
   pkgs,
   ...
 }: {
-  nix.settings = {
-    trusted-users = [globals.username];
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-    keep-outputs = true;
-    keep-derivations = true;
-    download-buffer-size = 524288000;
+  nix = {
+    optimise.automatic = true;
+    settings = {
+      trusted-users = [globals.username];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+      keep-outputs = true;
+      keep-derivations = true;
+      download-buffer-size = 524288000;
+    };
   };
 
   programs = {
